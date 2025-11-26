@@ -1,37 +1,56 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search } from 'lucide-react';
+import { ChevronRight, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Header } from '../components/Header';
+import {ServiceListing} from '../components/service-listing';
 
 // Mock Data
 const categories = [
   { id: 1, name: 'Haircut & styling', image: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=200' },
   { id: 2, name: 'Facials & Cleanups', image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=200' },
-  { id: 3, name: 'Shave & Beard', image: 'https://images.unsplash.com/photo-1621605815971-fbc98d6d4e84?auto=format&fit=crop&q=80&w=200' },
+  { id: 3, name: 'Shave & Beard', image: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=200' },
   { id: 4, name: 'Hand & Feet', image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&q=80&w=200' },
 ];
 
 const packages = [
   {
-    id: 1,
-    title: 'Premium Grooming',
-    subtitle: 'Haircut & Beard/Shaving\n15 Minutes Head Massage\n( Aromamagic Olive Oil).',
-    price: 549,
+    id: "1",
+    title: "Classic Grooming",
+    description: "Haircut & Beard/Shaving\n10 Minutes Head Massage",
+    offerDetails: "Offer Details",
+    price: "499",
     image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=200',
   },
   {
-    id: 2,
-    title: 'Gentleman Special',
-    subtitle: 'Haircut\nHair Color\nTouchup',
-    price: 849,
-    image: 'https://images.unsplash.com/photo-1593702295094-aea8c5c13d73?auto=format&fit=crop&q=80&w=200',
+    id: "2",
+    title: "Premium Care",
+    description: "Haircut & Full Grooming\n15 Minute Spa Treatment",
+    offerDetails: "Offer Details",
+    price: "549",
+    image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=200',
+  },
+  {
+    id: "3",
+    title: "Elite Pamper",
+    description: "Complete Makeover\n30 Minute Massage & Treatment",
+    offerDetails: "Offer Details",
+    price: "799",
+    image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=200',
+  },
+  {
+    id: "4",
+    title: "Luxury Package",
+    description: "Full Body Spa & Grooming\nPersonal Styling Session",
+    offerDetails: "Offer Details",
+    price: "999",
+    image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=200',
   },
 ];
 
 export function AtHomePage() {
-  const [gender, setGender] = useState<'male' | 'female'>('male');
+  const [selectedGender, setSelectedGender] = useState<'male' | 'female'>('male');
 
   return (
     <div className="min-h-screen bg-background pb-24 text-foreground">
@@ -62,23 +81,37 @@ export function AtHomePage() {
       <div className="px-4 mt-6 space-y-8">
         {/* Gender Selection */}
         <div className="flex items-center justify-between">
-          <span className="text-lg font-medium">Select Gender</span>
-          <div className="flex items-center gap-3 bg-card p-1 rounded-full border border-border">
+          <h3 className="text-lg font-semibold text-foreground">Select Gender</h3>
+          <div className="flex items-center gap-3">
             <button
-              onClick={() => setGender('male')}
-              className={cn(
-                "px-4 py-1.5 rounded-full text-sm font-medium transition-colors",
-                gender === 'male' ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-              )}
+              onClick={() => setSelectedGender('male')}
+              className={`px-2 py-1 text-sm font-medium transition-colors ${
+                selectedGender === 'male'
+                  ? 'text-foreground'
+                  : 'text-muted-foreground'
+              }`}
             >
               Male
             </button>
+            <div
+              className={`relative w-11 h-6 rounded-full transition-all duration-300 cursor-pointer ${
+                selectedGender === 'male' ? 'bg-primary' : 'bg-primary'
+              }`}
+              onClick={() => setSelectedGender(selectedGender === 'male' ? 'female' : 'male')}
+            >
+              <div
+                className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow-md transition-transform duration-300 ${
+                  selectedGender === 'male' ? 'left-0.5' : 'left-[22px]'
+                }`}
+              />
+            </div>
             <button
-              onClick={() => setGender('female')}
-              className={cn(
-                "px-4 py-1.5 rounded-full text-sm font-medium transition-colors",
-                gender === 'female' ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
-              )}
+              onClick={() => setSelectedGender('female')}
+              className={`px-3 py-1 text-sm font-medium transition-colors ${
+                selectedGender === 'female'
+                  ? 'text-foreground'
+                  : 'text-muted-foreground'
+              }`}
             >
               Female
             </button>
@@ -101,36 +134,63 @@ export function AtHomePage() {
           </div>
         </div>
 
-        {/* Packages */}
-        <div className="space-y-4">
-          <h2 className="text-lg font-semibold">Grab Exciting Packages</h2>
-          <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
-            {packages.map((pkg) => (
-              <Card key={pkg.id} className="min-w-[300px] bg-card border-border">
-                <CardContent className="p-4 flex gap-4">
-                  <div className="flex-1 space-y-2">
-                    <h3 className="font-semibold text-base">{pkg.title}</h3>
-                    <p className="text-xs text-muted-foreground whitespace-pre-line leading-relaxed">
-                      {pkg.subtitle}
-                    </p>
-                    <button className="text-xs text-primary font-medium hover:underline">
-                      Offer Details
-                    </button>
-                    <div className="flex items-center justify-between pt-2">
-                      <span className="text-lg font-bold text-green-500">₹ {pkg.price}</span>
-                      <Button size="sm" className="h-8 bg-primary text-primary-foreground hover:bg-primary/90">
-                        Buy Now
-                      </Button>
-                    </div>
-                  </div>
-                  <div className="w-24 h-24 rounded-lg overflow-hidden bg-muted shrink-0">
-                    <img src={pkg.image} alt={pkg.title} className="w-full h-full object-cover" />
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+        <section className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h2 className="text-lg font-semibold text-gray-100">Grab Exciting Packages</h2>
+        <button className="text-yellow-400 hover:text-yellow-300 transition-colors flex items-center gap-1 text-sm font-medium">
+          View All <ChevronRight className="w-4 h-4" />
+        </button>
+      </div>
+
+      <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide">
+        {packages.map((pkg) => (
+          <div
+            key={pkg.id}
+            className="flex-shrink-0 w-80 bg-card border border-gray-700 rounded-xl overflow-hidden hover:border-yellow-400/50 transition-colors"
+          >
+            {/* Card Content */}
+            <div className="p-5 flex flex-col h-full">
+              {/* Title */}
+              <h3 className="text-base font-semibold text-gray-100 mb-2 text-left">{pkg.title}</h3>
+
+              {/* Description */}
+              <p className="text-sm text-gray-400 leading-relaxed whitespace-pre-line mb-3 flex-grow text-left">
+                {pkg.description}
+              </p>
+
+              {/* Offer Link */}
+              <div className="text-yellow-400 bg-transparent text-sm font-medium mb-4 hover:text-yellow-300 transition-colors text-left align-left">
+                {pkg.offerDetails}
+              </div>
+
+              {/* Image */}
+              <div className="w-full h-32 rounded-lg overflow-hidden bg-gray-700 mb-4">
+                <img src={pkg.image || "/placeholder.svg"} alt={pkg.title} className="w-full h-full object-cover" />
+              </div>
+
+              {/* Price and Button */}
+              <div className="flex items-center justify-between">
+                <span className="text-xl font-bold text-yellow-400">₹ {pkg.price}</span>
+                <div className="bg-yellow-400 flex align-center items-center justify-center rounded-lg cursor-pointer text-md text-gray-900   :bg-yellow-300 font-semibold px-6 h-9 text-md">
+                  Buy Now
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        ))}
+      </div>
+
+      {/* Hide scrollbar styles */}
+      <style type="text/css">{`
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+      `}</style>
+    </section>
 
         {/* Search Bar */}
         <div className="pt-2">
@@ -143,6 +203,13 @@ export function AtHomePage() {
             />
           </div>
         </div>
+
+        <div className="pt-6 text-left">
+          <ServiceListing />
+        </div>
+
+
+
       </div>
     </div>
   );
