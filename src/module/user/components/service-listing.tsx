@@ -88,10 +88,9 @@ export function ServiceListing() {
                 <div className="flex items-center gap-4 mb-2">
                   <button
                     onClick={() => handleQuantityChange(service.id, 1)}
-                    className="py-0 px-1 rounded-sm text-xs !bg-background transition-colors"
+                    className="py-0 px-1 rounded-sm text-xs !bg-background "
                   >
                     Add
-           
                   </button>
                 </div>
               <div className="text-yellow-400 hover:text-yellow-300 text-md mt-3 font-medium mt-2 transition-colors">
