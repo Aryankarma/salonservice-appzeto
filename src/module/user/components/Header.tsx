@@ -17,8 +17,8 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-[env(safe-area-inset-top)] md:top-16 z-40 transition-colors duration-300 ${
-        isScrolled ? "bg-card/60 backdrop-blur-md border-b border-border/50" : "bg-transparent"
+      className={`sticky top-[env(safe-area-inset-top)] md:top-16 z-40 transition-colors duration-300  ${
+        isScrolled ? "bg-card/60 backdrop-blur-md border-b border-border/50" : "md:bg-transparent bg-card/60"
       }`}
     >
       <div className="w-full">

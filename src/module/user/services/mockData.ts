@@ -5,6 +5,9 @@ export interface Salon {
   distance: number;
   rating: number;
   image?: string;
+  price: number;
+  category?: string[];
+  gender?: 'male' | 'female' | 'both';
 }
 
 export interface Deal {
@@ -46,6 +49,7 @@ export const mockDeals: Deal[] = [
       location: 'Dasho Sapphire Sector 90, Gurugram',
       distance: 639.86,
       rating: 5,
+      price: 100,
     },
     discount: '80% OFF',
     color: 'bg-slate-500', // Grey
@@ -60,6 +64,7 @@ export const mockDeals: Deal[] = [
       location: 'Dasho Urbana, Sector 67, Gurugram',
       distance: 640.75,
       rating: 0,
+      price: 100,
     },
     discount: '80% OFF',
     color: 'bg-yellow-600', // Gold/Brown
@@ -74,6 +79,7 @@ export const mockDeals: Deal[] = [
       location: 'Dasho Bhutani City Center, Sector 150',
       distance: 654.03,
       rating: 4.8,
+      price: 100,
     },
     discount: 'FREE',
     color: 'bg-rose-400', // Pinkish
@@ -88,6 +94,9 @@ export const mockSalons: Salon[] = [
     location: 'Sector 90, Gurugram',
     distance: 2.5,
     rating: 5,
+    price: 100,
+    category: ['Hair', 'Skin', 'Nails'],
+    gender: 'both',
   },
   {
     id: 's2',
@@ -95,6 +104,9 @@ export const mockSalons: Salon[] = [
     location: 'Sector 67, Gurugram',
     distance: 3.2,
     rating: 4.5,
+    price: 150,
+    category: ['Hair', 'Spa'],
+    gender: 'female',
   },
   {
     id: 's3',
@@ -102,6 +114,9 @@ export const mockSalons: Salon[] = [
     location: 'Sector 150',
     distance: 5.1,
     rating: 4.8,
+    price: 120,
+    category: ['Hair', 'Skin', 'Nails', 'Spa'],
+    gender: 'both',
   },
   {
     id: 's4',
@@ -109,6 +124,69 @@ export const mockSalons: Salon[] = [
     location: 'Sector 29, Gurugram',
     distance: 1.8,
     rating: 4.7,
+    price: 200,
+    category: ['Hair', 'Skin'],
+    gender: 'male',
+  },
+  {
+    id: 's5',
+    name: 'Dasho Premium',
+    location: 'Sector 43, Gurugram',
+    distance: 4.2,
+    rating: 4.9,
+    price: 250,
+    category: ['Hair', 'Skin', 'Spa'],
+    gender: 'female',
+  },
+  {
+    id: 's6',
+    name: 'Dasho Elite',
+    location: 'Sector 56, Gurugram',
+    distance: 3.8,
+    rating: 4.6,
+    price: 180,
+    category: ['Hair', 'Nails', 'Spa'],
+    gender: 'both',
+  },
+  {
+    id: 's7',
+    name: 'Dasho Classic',
+    location: 'Sector 15, Gurugram',
+    distance: 2.1,
+    rating: 4.4,
+    price: 130,
+    category: ['Hair', 'Skin', 'Nails'],
+    gender: 'male',
+  },
+  {
+    id: 's8',
+    name: 'Dasho Luxe',
+    location: 'Sector 102, Gurugram',
+    distance: 6.5,
+    rating: 5,
+    price: 300,
+    category: ['Hair', 'Skin', 'Nails', 'Spa'],
+    gender: 'female',
+  },
+  {
+    id: 's9',
+    name: 'Dasho Express',
+    location: 'Sector 18, Gurugram',
+    distance: 1.5,
+    rating: 4.3,
+    price: 90,
+    category: ['Hair', 'Nails'],
+    gender: 'male',
+  },
+  {
+    id: 's10',
+    name: 'Dasho Signature',
+    location: 'Sector 49, Gurugram',
+    distance: 4.8,
+    rating: 4.7,
+    price: 220,
+    category: ['Hair', 'Skin', 'Spa'],
+    gender: 'both',
   },
 ];
 

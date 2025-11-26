@@ -2,47 +2,71 @@ import { Header } from '../components/Header';
 import { mockDeals } from '../services/mockData';
 import { Star, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useRef } from 'react';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
+import Autoplay from 'embla-carousel-autoplay';
+import carousel1 from '@/assets/heropage/carousel/carousel1.png';
+import carousel2 from '@/assets/heropage/carousel/carousel2.png';
+import carousel3 from '@/assets/heropage/carousel/carousel3.png';
+import ShopNowImage from '@/assets/heropage/shopnowimage.png';
 
 export function HomePage() {
+  const autoplayPlugin = useRef(
+    Autoplay({ delay: 1500, stopOnInteraction: false, stopOnMouseEnter: false })
+  );
+
   return (
     <div className="min-h-screen mx-auto">
       <Header />
 
       <main className="px-4 py-12 space-y-5 mx-auto ">
-        {/* Hero Banner - Dark Theme with Yellow */}
-        <div className="relative rounded-2xl overflow-hidden bg-gray-900 min-h-[180px] w-full shadow-lg border border-yellow-500/20">
-          {/* Background Pattern/Gradient */}
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-gray-800 to-gray-900 opacity-100"></div>
-
-          {/* People Image on Left (Placeholder) */}
-          <div className="absolute left-0 bottom-0 w-40 h-full flex items-end">
-            {/* Using emoji as placeholder for the two men */}
-            <div className="relative w-full h-full flex items-end justify-start pl-2 pb-0">
-              <span className="text-[5rem] leading-none z-10 opacity-80">🧔</span>
-              <span className="text-[5rem] leading-none -ml-8 z-0 opacity-80">👨</span>
-            </div>
-          </div>
-
-          {/* Text Content on Right */}
-          <div className="relative z-10 ml-32 pr-3 py-4 h-full flex flex-col justify-center items-end text-right">
-            <div className="flex flex-col items-end leading-none mb-2">
-              <span className="text-yellow-400 text-sm font-black italic tracking-wider">GO GO! FREE</span>
-              <span className="text-white text-lg font-black italic tracking-wide">GIVE ONE</span>
-              <span className="text-yellow-400 text-[10px] font-bold tracking-widest mb-1">AND</span>
-              <span className="text-white text-lg font-black italic tracking-wide">GET ONE</span>
-              <span className="text-yellow-400 text-xl font-black italic tracking-wider mt-1">FREE HAIRCUT</span>
-            </div>
-
-            <div className="flex items-center gap-2 mt-1 w-full justify-end">
-              <div className="bg-yellow-500 px-1.5 py-0.5 rounded-sm">
-                <span className="text-gray-900 font-bold text-[10px] tracking-widest">DASHO</span>
+        {/* Hero Carousel */}
+        <Carousel
+          className="w-full"
+          opts={{
+            align: 'start',
+            loop: true,
+          }}
+          plugins={[autoplayPlugin.current]}
+        >
+          <CarouselContent>
+            <CarouselItem>
+              <div className="rounded-2xl overflow-hidden">
+                <img
+                  src={carousel1}
+                  alt="Carousel 1"
+                  className="w-full h-auto object-cover"
+                />
               </div>
-              <div className="bg-yellow-600/80 px-2 py-0.5 rounded-sm skew-x-[-10deg]">
-                <span className="text-white text-[8px] font-bold skew-x-[10deg] block whitespace-nowrap">* PLATFORM FEE ₹10 WILL APPLY</span>
+            </CarouselItem>
+            <CarouselItem>
+              <div className="rounded-2xl overflow-hidden">
+                <img
+                  src={carousel2}
+                  alt="Carousel 2"
+                  className="w-full h-auto object-cover"
+                />
               </div>
-            </div>
-          </div>
-        </div>
+            </CarouselItem>
+            <CarouselItem>
+              <div className="rounded-2xl overflow-hidden">
+                <img
+                  src={carousel3}
+                  alt="Carousel 3"
+                  className="w-full h-auto object-cover"
+                />
+              </div>
+            </CarouselItem>
+          </CarouselContent>
+          <CarouselPrevious className="left-2 md:-left-12" />
+          <CarouselNext className="right-2 md:-right-12" />
+        </Carousel>
 
         {/* Last Minute At Salon Deals Section */}
         <section className="space-y-4">
@@ -57,82 +81,109 @@ export function HomePage() {
           </div>
 
           {/* Horizontally Scrollable Deal Cards */}
-          <div className="flex gap-3 overflow-x-auto pb-4 scrollbar-hide -mx-4 px-4">
-            {mockDeals.map((deal) => (
-              <div
-                key={deal.id}
-                className={`${deal.color} min-w-[260px] max-w-[260px] flex-shrink-0 rounded-xl text-white shadow-lg overflow-hidden relative`}
-              >
-                {/* Background Texture/Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-black/20 pointer-events-none"></div>
+{/* Horizontally Scrollable Deal Cards */}
+<div className="flex gap-3 overflow-x-auto pb-4 scrollbar-hide -mx-4 px-4">
+  {mockDeals.map((deal, index) => {
+    // Define visually appealing single-color gradients
+    const gradientClasses = [
+      "bg-gradient-to-br from-[#ff6b6b] to-[#c73866]", // vivid coral-red
+      "bg-gradient-to-br from-[#8a4fff] to-[#512da8]", // deep violet-purple
+      "bg-gradient-to-br from-[#1e3c72] to-[#2a5298]", // rich blue
+      "bg-gradient-to-br from-[#ffb347] to-[#ff7b00]", // warm amber-orange
+      "bg-gradient-to-br from-[#11998e] to-[#38ef7d]", // emerald-mint
+      "bg-gradient-to-br from-[#141e30] to-[#243b55]", // dark steel-blue (luxury tone)
+    ]
+    
+    const gradient = gradientClasses[index % gradientClasses.length]
 
-                <div className="p-4 relative z-10 flex flex-col h-full min-h-[160px] justify-between">
-                  {/* Top Section: Discount */}
-                  <div className="flex flex-col items-center mb-2">
-                    <div className="bg-white text-black px-3 py-1 rounded-sm shadow-sm mb-1">
-                      <span className="font-bold text-lg leading-none block">{deal.discount}</span>
-                    </div>
-                    <span className="text-sm font-medium text-white/90">
-                      {deal.title.replace(deal.discount, '').replace('UPTO', '').replace('on', '').trim()}
-                    </span>
-                    <span className="text-xs text-white/80 mt-0.5">on {deal.title.includes('Hair') ? 'Hair Services' : deal.title.includes('Skin') ? 'Skin Services' : 'Services'}</span>
-                  </div>
-
-                  {/* Logo */}
-                  <div className="flex justify-center my-1">
-                    <div className="bg-black px-1.5 py-0.5 rounded-sm border border-white/20">
-                      <span className="text-white font-bold text-[10px] tracking-widest">DASHO</span>
-                    </div>
-                  </div>
-
-                  {/* Bottom Section: Details */}
-                  <div className="mt-auto text-center">
-                    <p className="text-[10px] text-white/90 leading-tight px-2 mb-2 line-clamp-2">
-                      {deal.salon.location}
-                    </p>
-
-                    <div className="flex items-center justify-between text-[10px] font-medium px-1">
-                      <span>{deal.salon.distance.toFixed(2)} Km</span>
-                      {deal.salon.rating > 0 && (
-                        <div className="flex items-center gap-0.5">
-                          <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
-                          <span>{deal.salon.rating}</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
+    return (
+      <div
+      key={deal.id}
+      className={`${gradient} min-w-[260px] max-w-[260px] flex-shrink-0 rounded-2xl text-white shadow-[0_4px_12px_rgba(0,0,0,0.15)] relative overflow-hidden`}
+    >
+      {/* Contrast overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/30 pointer-events-none" />
+    
+      <div className="relative z-10 p-4 flex flex-col h-full min-h-[180px] justify-between">
+        {/* Top: Copy stack */}
+        <div className="flex flex-col items-center text-center">
+          {/* UPTO */}
+          <span className="text-[18px] sm:text-xs uppercase tracking-[0.2em] font-medium text-white/90">
+            UPTO
+          </span>
+    
+          {/* 80% OFF badge */}
+          <div className="mt-1 bg-white text-black rounded-[6px] px-3 py-1 shadow-sm">
+            <span className="text-[18px] sm:text-lg font-extrabold leading-none tabular-nums">
+              {deal.discount}
+            </span>
           </div>
+    
+          {/* on */}
+          <span className="mt-1 text-[11px] sm:text-xs text-white/85 leading-none">
+            on
+          </span>
+    
+          {/* Service line (Hair / Skin / Services) */}
+          <span className="mt-0.5 text-[20px] sm:text-base font-semibold leading-tight">
+            {deal.title.includes("Hair")
+              ? "Hair Services"
+              : deal.title.includes("Skin")
+              ? "Skin Services"
+              : "Services"}
+          </span>
+        </div>
+    
+        {/* Brand */}
+        <div className="flex justify-center my-2">
+          <div className="bg-black/75 px-2 py-0.5 rounded-[6px] border border-white/15 backdrop-blur-[2px] shadow-inner">
+            <span className="text-white font-extrabold text-[10px] tracking-[0.25em]">
+              DASHO
+            </span>
+          </div>
+        </div>
+    
+        {/* Bottom: Location + Meta */}
+        <div className="mt-auto text-start">
+          <p className="text-[12px] text-white/95 leading-snug px-2 mb-2 line-clamp-2">
+            {deal.salon.location}
+          </p>
+    
+          <div className="flex items-center justify-between text-[11px] font-medium px-1 text-white/90">
+            <span>{deal.salon.distance.toFixed(2)} Km</span>
+    
+            {deal.salon.rating > 0 && (
+              <div className="flex items-center gap-1">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-3.5 h-3.5 fill-yellow-300 text-yellow-300"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M12 .587l3.668 7.435L24 9.753l-6 5.849L19.335 24 12 19.897 4.665 24 6 15.602 0 9.753l8.332-1.731z" />
+                </svg>
+                <span className="tabular-nums">{deal.salon.rating}</span>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    )
+  })}
+</div>
+
         </section>
 
         {/* Explore Products Section - Dark Theme with Yellow */}
         <section>
-          <div className="bg-gray-800/50 border border-yellow-500/20 rounded-xl overflow-hidden shadow-sm backdrop-blur-sm">
-            <div className="p-5 flex items-center justify-between relative">
-              {/* Text */}
-              <div className="flex-1 z-10">
-                <h3 className="text-yellow-400 text-lg font-bold leading-tight mb-1">
-                  Explore range of<br />
-                  <span className="text-foreground font-normal">Products, offers & deals</span>
-                </h3>
-                <Link to="/shop" className="inline-flex items-center gap-1 mt-2 group">
-                  <span className="text-yellow-400 font-bold text-sm tracking-wide border-b border-yellow-400 pb-0.5">SHOP NOW</span>
-                  <ArrowRight className="w-4 h-4 text-yellow-400 group-hover:translate-x-1 transition-transform" />
-                </Link>
+        <div className="rounded-2xl overflow-hidden">
+                <img
+                  src={ShopNowImage}
+                  alt="Carousel 2"
+                  className="w-full h-auto object-cover"
+                />
               </div>
-
-              {/* Image */}
-              <div className="w-24 h-32 flex items-end justify-center relative z-0">
-                {/* Placeholder for bottles/trimmer */}
-                <div className="absolute right-0 bottom-0 flex items-end">
-                  <span className="text-5xl drop-shadow-md z-10 opacity-80">🧴</span>
-                  <span className="text-4xl drop-shadow-md -ml-4 z-0 opacity-80">💄</span>
-                </div>
-              </div>
-            </div>
-          </div>
         </section>
       </main>
     </div>
