@@ -1,8 +1,8 @@
 import { Header } from '../components/Header';
 import { mockBookings } from '../services/mockData';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Calendar, Clock, MapPin, Home, Building2, CheckCircle, XCircle } from 'lucide-react';
+import { Calendar, Clock, Home, Building2, CheckCircle, XCircle } from 'lucide-react';
 
 export function BookingsPage() {
   const upcomingBookings = mockBookings.filter((b) => b.status === 'upcoming');

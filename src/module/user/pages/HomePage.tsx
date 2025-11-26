@@ -1,6 +1,5 @@
 import { Header } from '../components/Header';
 import { mockDeals } from '../services/mockData';
-import { Star, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useRef } from 'react';
 import {

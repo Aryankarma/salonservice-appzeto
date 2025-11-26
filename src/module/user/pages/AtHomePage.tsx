@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { ChevronRight, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Header } from '../components/Header';
