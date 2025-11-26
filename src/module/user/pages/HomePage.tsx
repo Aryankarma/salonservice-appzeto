@@ -5,10 +5,10 @@ import { Link } from 'react-router-dom';
 
 export function HomePage() {
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="min-h-screen mx-auto">
       <Header />
 
-      <main className="px-4 py-4 space-y-5">
+      <main className="px-4 py-12 space-y-5 mx-auto ">
         {/* Hero Banner - Dark Theme with Yellow */}
         <div className="relative rounded-2xl overflow-hidden bg-gray-900 min-h-[180px] w-full shadow-lg border border-yellow-500/20">
           {/* Background Pattern/Gradient */}

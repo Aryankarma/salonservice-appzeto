@@ -1,57 +1,98 @@
-import { ChevronDown, ShoppingCart, Bell } from 'lucide-react';
-import { useUserStore } from '../store/useUserStore';
-import { Button } from '@/components/ui/button';
+"use client"
+
+import { useEffect, useState } from "react"
+import { ChevronDown, ShoppingCart, Bell } from "lucide-react"
+import { useUserStore } from "../store/useUserStore"
+import { Button } from "@/components/ui/button"
 
 export function Header() {
-  const { location, points, cartCount, notificationsCount } = useUserStore();
+  const { location, points, cartCount, notificationsCount } = useUserStore()
+  const [isScrolled, setIsScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 10)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
 
   return (
-    <header className="sticky top-0 z-40 bg-card border-b border-border">
-      <div className="px-4 py-3">
-        <div className="flex items-center justify-between gap-2">
-          {/* Left side - Profile and Location */}
-          <div className="flex items-center gap-3 flex-shrink-0">
-            <div className="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center flex-shrink-0">
-              <span className="text-xl">👤</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="text-sm text-muted-foreground leading-tight">Hi</span>
-              <button className="flex items-center gap-1 text-sm font-medium leading-tight hover:opacity-80 transition-opacity">
-                {location}
-                <ChevronDown className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
+    <header
+      className={`sticky top-[env(safe-area-inset-top)] md:top-16 z-40 transition-colors duration-300 ${
+        isScrolled ? "bg-card/60 backdrop-blur-md border-b border-border/50" : "bg-transparent"
+      }`}
+    >
+      <div className="w-full">
+        <div className="mx-auto max-w-screen-xl px-4 sm:px-5 md:px-6 py-2.5 sm:py-3">
+          <div className="flex items-center justify-between gap-2 sm:gap-3 md:gap-4 min-w-0">
+            {/* Left - Profile & Location */}
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-400 flex items-center justify-center shrink-0">
+                <span className="text-base sm:text-lg">👤</span>
+              </div>
 
-          {/* Right side - Actions */}
-          <div className="flex items-center gap-3 flex-shrink-0">
-            <Button
-              variant="outline"
-              size="sm"
-              className="bg-transparent hover:bg-yellow-500/10 text-yellow-400 border-yellow-500 font-bold text-[10px] px-2 h-7 whitespace-nowrap rounded-md"
-            >
-              REFER &<br />EARN
-            </Button>
-            <button className="relative p-1 hover:opacity-80 transition-opacity">
-              <ShoppingCart className="w-6 h-6" />
-              {cartCount > 0 && (
-                <span className="absolute top-0 right-0 bg-yellow-500 text-gray-900 text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold border-2 border-card">
-                  {cartCount}
+              <div className="flex flex-col min-w-0">
+                <span className="text-[11px] sm:text-xs text-muted-foreground leading-tight">
+                  Hi
                 </span>
-              )}
-            </button>
-            <button className="relative p-1 hover:opacity-80 transition-opacity">
-              <Bell className="w-6 h-6" />
-              {notificationsCount > 0 && (
-                <span className="absolute top-0 right-0 bg-yellow-500 text-gray-900 text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold border-2 border-card">
-                  {notificationsCount}
-                </span>
-              )}
-            </button>
-            <div className="w-9 h-9 rounded-full border-2 border-yellow-500 flex items-center justify-center bg-transparent">
-              <div className="flex flex-col items-center justify-center leading-none">
-                <span className="text-[10px] font-bold text-yellow-400">
-                  {points > 999 ? `${(points / 1000).toFixed(0)}k` : points}
+
+                <Button
+                  variant="ghost"
+                  className="h-auto p-0 gap-1 text-sm sm:text-base font-medium leading-tight text-foreground/90 hover:text-foreground truncate"
+                >
+                  <span className="truncate max-w-[46vw] sm:max-w-[280px]">
+                    {location}
+                  </span>
+                  <ChevronDown className="size-3.5 sm:size-4 shrink-0" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Right - Actions */}
+            <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3 shrink-0">
+              {/* Refer CTA (hide on very small screens) */}
+              <Button
+                variant="outline"
+                size="sm"
+                className="hidden sm:inline-flex bg-transparent hover:bg-yellow-400/10 text-yellow-400 font-semibold rounded-sm"
+              >
+                REFER & EARN
+              </Button>
+
+              {/* Cart */}
+              <Button
+                variant="ghost"
+                className="relative h-10 w-10 sm:h-10 sm:w-10 md:h-11 md:w-11 hover:opacity-90 text-foreground/80 hover:text-yellow-400"
+                aria-label="Open cart"
+              >
+                <ShoppingCart className="size-5 sm:size-6" />
+                {cartCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 bg-yellow-400 text-gray-900 text-[10px] sm:text-[11px] rounded-full min-w-4 h-4 px-1 flex items-center justify-center font-bold leading-none">
+                    {cartCount > 99 ? "99+" : cartCount}
+                  </span>
+                )}
+              </Button>
+
+              {/* Notifications */}
+              <Button
+                variant="ghost"
+                className="relative h-10 w-10 sm:h-10 sm:w-10 md:h-11 md:w-11 hover:opacity-90 text-foreground/80 hover:text-yellow-400"
+                aria-label="Open notifications"
+              >
+                <Bell className="size-5 sm:size-6" />
+                {notificationsCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 bg-yellow-400 text-gray-900 text-[10px] sm:text-[11px] rounded-full min-w-4 h-4 px-1 flex items-center justify-center font-bold leading-none">
+                    {notificationsCount > 99 ? "99+" : notificationsCount}
+                  </span>
+                )}
+              </Button>
+
+              {/* Points */}
+              <div
+                className="h-9 w-9 sm:h-10 sm:w-10 rounded-full border-2 border-yellow-400 flex items-center justify-center bg-transparent"
+                aria-label={`Points: ${points}`}
+              >
+                <span className="text-[10px] sm:text-[11px] font-bold text-yellow-400 leading-none">
+                  {points > 999 ? `${(points / 1000).toFixed(points >= 995 ? 0 : 1)}k` : points}
                 </span>
               </div>
             </div>
@@ -59,6 +100,5 @@ export function Header() {
         </div>
       </div>
     </header>
-  );
+  )
 }
-
