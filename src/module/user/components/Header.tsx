@@ -31,13 +31,13 @@ export function Header() {
               </div>
 
               <div className="flex flex-col min-w-0">
-                <span className="text-[11px] sm:text-xs text-muted-foreground leading-tight">
+                <span className="text-[14px] sm:text-xs text-left pl-5  text-foreground/90 hover:text-foreground">
                   Hi
                 </span>
 
                 <Button
-                  variant="ghost"
-                  className="h-auto p-0 gap-1 text-sm sm:text-base font-medium leading-tight text-foreground/90 hover:text-foreground truncate"
+                  variant="outline"
+                  className="h-auto m-0 !bg-transparent p-0 gap-1 text-muted-foreground text-[12px] sm:text-base font-medium leading-tight  truncate"
                 >
                   <span className="truncate max-w-[46vw] sm:max-w-[280px]">
                     {location}
