@@ -71,10 +71,10 @@ export function HomePage() {
     <div className="min-h-screen mx-auto">
       <Header />
 
-      <main className="px-4 py-12 space-y-5 mx-auto mt-4">
+      <main className="px-4 py-2 space-y-5 mx-auto mt-4">
         {/* Hero Carousel */}
         <Carousel
-          className="w-full pt-8 md:w-4/5 md:mx-auto"
+          className="w-full pt-2 md:pt-8 md:w-4/5 md:mx-auto"
           opts={{
             align: 'start',
             loop: true,

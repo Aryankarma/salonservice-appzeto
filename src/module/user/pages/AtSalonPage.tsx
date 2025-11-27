@@ -142,12 +142,12 @@ export function AtSalonPage() {
             <Button
               key={category}
               onClick={() => setSelectedCategory(category)}
-              variant={selectedCategory === category ? 'default' : 'outline'}
+              variant="outline"
               size="sm"
               className={`whitespace-nowrap ${
                 selectedCategory === category
-                  ? 'bg-yellow-400 text-gray-900 hover:bg-yellow-400 hover:text-gray-900'
-                  : 'text-foreground hover:text-yellow-400'
+                  ? '!bg-yellow-400 !text-gray-900 !border-yellow-400 hover:!bg-yellow-400 hover:!text-gray-900'
+                  : 'text-foreground hover:text-yellow-400 hover:border-yellow-400'
               }`}
             >
               {category}
@@ -193,7 +193,7 @@ export function AtSalonPage() {
 
         {/* Hero Carousel */}
         <Carousel
-          className="w-full md:w-4/5 md:mx-auto mt-8"
+          className="w-full md:w-4/5 md:mx-auto mt-2"
           opts={{
             align: 'start',
             loop: true,

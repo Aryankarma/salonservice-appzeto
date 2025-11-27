@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom"
 import { ChevronDown, ShoppingCart, Bell } from "lucide-react"
 import { useUserStore } from "../store/useUserStore"
 import { Button } from "@/components/ui/button"
+import logo from "@/assets/logo.png"
 
 export function Header() {
   const { location, cartCount, notificationsCount } = useUserStore()
@@ -20,21 +21,19 @@ export function Header() {
   return (
     <header
       className={`sticky top-[env(safe-area-inset-top)] md:top-16 z-40 transition-colors duration-300  ${
-        isScrolled ? "bg-card border-b border-border/50" : "md:bg-transparent bg-card"
+        isScrolled ? "bg-background border-b border-border/50" : "md:bg-transparent bg-background"
       }`}
     >
       <div className="w-full">
         <div className="w-full px-4 sm:px-5 md:px-6 py-2.5 sm:py-3">
           <div className="flex items-center gap-2 sm:gap-3 md:gap-4 min-w-0 w-full">
-            {/* Left - Profile & Location */}
+            {/* Left - Logo & Location */}
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <button
-                onClick={() => navigate("/profile")}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-400 flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity cursor-pointer"
-                aria-label="Open profile"
-              >
-                <span className="text-base sm:text-lg">👤</span>
-              </button>
+                <img 
+                  src={logo} 
+                  alt="Logo" 
+                  className="w-8 h-8 md:w-14 md:h-14 object-contain"
+                />
 
               <div className="flex flex-col min-w-0">
                 <Button
