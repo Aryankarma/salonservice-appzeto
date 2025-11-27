@@ -306,7 +306,7 @@ export const userLocation = 'New Palasia';
 export interface AtHomeService {
   id: string;
   name: string;
-  image: string;
+  image: string; 
   duration: number; // in minutes
   price: number;
 }
