@@ -14,7 +14,7 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 10)
-    window.addEventListener("scroll", onScroll, { passive: true })git 
+    window.addEventListener("scroll", onScroll, { passive: true })
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
