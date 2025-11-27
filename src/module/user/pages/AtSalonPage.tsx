@@ -4,6 +4,7 @@ import { Card, CardContent, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Star, MapPin, Search, Filter } from 'lucide-react';
 import { useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   Carousel,
   CarouselContent,
@@ -75,6 +76,7 @@ const femaleServices = [
 ];
 
 export function AtSalonPage() {
+  const navigate = useNavigate();
   const autoplayPlugin = useRef(
     Autoplay({ delay: 1500, stopOnInteraction: false, stopOnMouseEnter: false })
   );
@@ -295,7 +297,13 @@ export function AtSalonPage() {
                       <div className="h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent mb-4"></div>
                       <div className="flex items-center justify-between">
                         <span>Service starting from ₹{salon.price}</span>
-                        <Button size="sm">Book</Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => navigate(`/shops/${salon.id}`)}
+                        >
+                          Book
+                        </Button>
                       </div>
                     </div>
                   </CardContent>

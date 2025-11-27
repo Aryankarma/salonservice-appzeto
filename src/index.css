@@ -33,7 +33,7 @@
   --accent: #fbbf24;
   --accent-foreground: #060606;
   --destructive: #ef4444;
-  --border: #3a3a3a;
+  --border: #202020;
   --input: #3a3a3a;
   --ring: #fbbf24;
   --chart-1: oklch(0.646 0.222 41.116);
@@ -66,6 +66,7 @@ body {
   min-height: 100vh;
   background-color: #060606;
   color: #f5f5f5;
+  text-align: left;
 }
 
 h1 {

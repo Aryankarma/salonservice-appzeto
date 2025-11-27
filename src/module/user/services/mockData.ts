@@ -249,3 +249,163 @@ export const mockProducts: Product[] = [
 
 export const userLocation = 'New Palasia';
 
+export interface AtHomeService {
+  id: string;
+  name: string;
+  image: string;
+  duration: number; // in minutes
+  price: number;
+}
+
+export interface AtHomeServicePackage {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  price: number;
+  duration: number;
+  rating?: number;
+  reviews?: number;
+  overview?: string[];
+  howItWorks?: string[];
+  offerDetails?: string;
+}
+
+export const popularAtHomeServices: AtHomeService[] = [
+  {
+    id: 'ah1',
+    name: 'Classic Grooming',
+    image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=300',
+    duration: 60,
+    price: 499,
+  },
+  {
+    id: 'ah2',
+    name: 'Haircut + Beard Trim',
+    image: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=300',
+    duration: 110,
+    price: 999,
+  },
+  {
+    id: 'ah3',
+    name: 'Pedicure',
+    image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&q=80&w=300',
+    duration: 15,
+    price: 599,
+  },
+  {
+    id: 'ah4',
+    name: 'Manicure',
+    image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&q=80&w=300',
+    duration: 20,
+    price: 399,
+  },
+  {
+    id: 'ah5',
+    name: 'Facial & Cleanup',
+    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=300',
+    duration: 45,
+    price: 799,
+  },
+];
+
+export const popularAtHomeServicePackages: AtHomeServicePackage[] = [
+  {
+    id: 'pkg1',
+    title: 'Classic Grooming',
+    description: 'Haircut & Beard/Shaving\n10 Minutes Head Massage',
+    image: 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=400',
+    price: 499,
+    duration: 60,
+    rating: 4.9,
+    reviews: 27,
+    overview: [
+      'Haircut & Beard/Shaving.',
+      '10 Minutes Head Massage With Olive Oil.',
+    ],
+    howItWorks: [
+      'Haircut - Consultation: Professional understands customer needs and hair condition to suggest suitable options.',
+      'Set-up: Sanitisation of tools and placement of cape, mirror, floor sheet.',
+      'Parting & Sectioning: Detangling of hair followed by dividing it into small sections.',
+      'Haircut: Spraying of water, followed by cutting of hair as per the desired hairstyle with the cape on.',
+      'Confirmation: Rechecking of the output with customer and working on suggestions (if any) for desired results.',
+      'Clean-up: Removal of all the hair strands sanitisation of tools and area.',
+    ],
+    offerDetails: 'Offer Details',
+  },
+  {
+    id: 'pkg2',
+    title: 'Premium Grooming',
+    description: 'Haircut & Beard/Shaving\n15 Minutes Head Massage\n(Aromamagic Olive Oil)',
+    image: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=400',
+    price: 549,
+    duration: 75,
+    rating: 4.8,
+    reviews: 42,
+    overview: [
+      'Haircut & Beard/Shaving.',
+      '15 Minutes Head Massage With Aromamagic Olive Oil.',
+      'Premium styling tools and products.',
+    ],
+    howItWorks: [
+      'Consultation: Detailed discussion about preferred style and hair care.',
+      'Preparation: Sanitisation and setup with premium tools.',
+      'Haircut & Styling: Professional cut with advanced techniques.',
+      'Beard Grooming: Precision trimming and shaping.',
+      'Head Massage: 15-minute relaxing massage with Aromamagic Olive Oil.',
+      'Final Styling: Product application and finishing touches.',
+    ],
+    offerDetails: 'Offer Details',
+  },
+  {
+    id: 'pkg3',
+    title: 'Elite Care Package',
+    description: 'Complete Grooming\n20 Minutes Head & Shoulder Massage\nPremium Products',
+    image: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=400',
+    price: 799,
+    duration: 90,
+    rating: 4.7,
+    reviews: 33,
+    overview: [
+      'Complete Grooming Package.',
+      '20 Minutes Head & Shoulder Massage.',
+      'Premium Products Used.',
+      'Extended consultation and styling.',
+    ],
+    howItWorks: [
+      'Initial Consultation: Comprehensive discussion about grooming needs.',
+      'Hair Services: Professional haircut with advanced styling techniques.',
+      'Beard Services: Complete beard grooming and styling.',
+      'Massage Therapy: 20-minute head and shoulder massage for relaxation.',
+      'Premium Products: Application of high-quality styling and care products.',
+      'Final Review: Quality check and customer satisfaction confirmation.',
+    ],
+    offerDetails: 'Offer Details',
+  },
+  {
+    id: 'pkg4',
+    title: 'Luxury Wellness',
+    description: 'Full Body Spa\nHair & Facial Treatment\n45 Minutes Massage',
+    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=400',
+    price: 1299,
+    duration: 120,
+    rating: 5.0,
+    reviews: 18,
+    overview: [
+      'Full Body Spa Treatment.',
+      'Hair & Facial Treatment.',
+      '45 Minutes Professional Massage.',
+      'Luxury products and premium experience.',
+    ],
+    howItWorks: [
+      'Welcome & Consultation: Understanding your wellness goals.',
+      'Hair Treatment: Deep conditioning and professional styling.',
+      'Facial Care: Cleansing, exfoliation, and nourishing facial treatment.',
+      'Body Massage: 45-minute full body massage for complete relaxation.',
+      'Final Touch: Premium products application and styling.',
+      'Completion: Final review and aftercare recommendations.',
+    ],
+    offerDetails: 'Offer Details',
+  },
+];
+

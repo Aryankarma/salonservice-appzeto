@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { ChevronDown, ShoppingCart, Bell } from "lucide-react"
 import { useUserStore } from "../store/useUserStore"
 import { Button } from "@/components/ui/button"
@@ -8,6 +9,7 @@ import { Button } from "@/components/ui/button"
 export function Header() {
   const { location, points, cartCount, notificationsCount } = useUserStore()
   const [isScrolled, setIsScrolled] = useState(false)
+  const navigate = useNavigate()
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 10)
@@ -26,9 +28,13 @@ export function Header() {
           <div className="flex items-center justify-between gap-2 sm:gap-3 md:gap-4 min-w-0">
             {/* Left - Profile & Location */}
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-400 flex items-center justify-center shrink-0">
+              <button
+                onClick={() => navigate("/profile")}
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gray-400 flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity cursor-pointer"
+                aria-label="Open profile"
+              >
                 <span className="text-base sm:text-lg">👤</span>
-              </div>
+              </button>
 
               <div className="flex flex-col min-w-0">
                 <span className="text-[14px] sm:text-xs text-left pl-5  text-foreground/90 hover:text-foreground">

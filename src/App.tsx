@@ -4,6 +4,9 @@ import { AtSalonPage } from './module/user/pages/AtSalonPage'
 import { AtHomePage } from './module/user/pages/AtHomePage'
 import { BookingsPage } from './module/user/pages/BookingsPage'
 import { ShopPage } from './module/user/pages/ShopPage'
+import { ShopDetailsPage } from './module/user/pages/ShopDetailsPage'
+import { OrderSummaryPage } from './module/user/pages/OrderSummaryPage'
+import { ProfilePage } from './module/user/pages/ProfilePage'
 import { BottomNav } from './module/user/components/BottomNav'
 import './App.css'
 
@@ -24,6 +27,9 @@ function App() {
             <Route path="/at-home" element={<AtHomePage />} />
             <Route path="/bookings" element={<BookingsPage />} />
             <Route path="/shop" element={<ShopPage />} />
+            <Route path="/shops/:salonId" element={<ShopDetailsPage />} />
+            <Route path="/order-summary" element={<OrderSummaryPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
           </Routes>
         </div>
 
