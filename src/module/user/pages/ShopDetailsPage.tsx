@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Info, MapPin, Navigation2, ShieldCheck, Star, Search } from 'lucide-react';
+import { ArrowLeft, Info, MapPin, Star, Search } from 'lucide-react';
 import { mockSalons } from '../services/mockData';
 import { salonServiceCatalog } from '../services/salonDetailsData';
 import salonInterior1 from '@/assets/atsalon/saloninterior/Screenshot from 2025-11-26 16-47-35.png';
