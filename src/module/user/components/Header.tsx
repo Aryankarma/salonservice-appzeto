@@ -37,10 +37,6 @@ export function Header() {
               </button>
 
               <div className="flex flex-col min-w-0">
-                <span className="text-[14px] sm:text-xs text-left pl-5  text-foreground/90 hover:text-foreground">
-                  Hi
-                </span>
-
                 <Button
                   variant="outline"
                   className="h-auto m-0 !bg-transparent p-0 gap-1 text-muted-foreground text-[12px] sm:text-base font-medium leading-tight  truncate"
