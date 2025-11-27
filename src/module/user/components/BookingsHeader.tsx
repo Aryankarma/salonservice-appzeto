@@ -9,7 +9,7 @@ export function BookingsHeader({ onSortClick }: BookingsHeaderProps) {
   return (
     <div className="bg-[#060606] border-b border-[#3a3a3a] md:mt-16">
       <div className="flex items-center justify-between px-4 py-3">
-        <h1 className="text-xl font-bold text-[#f5f5f5]">Bookings</h1>
+        <h1 className="text-sm font-bold text-[#f5f5f5]">Bookings</h1>
         
         <div className="flex items-center">
           <Button

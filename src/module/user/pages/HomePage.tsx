@@ -71,7 +71,7 @@ export function HomePage() {
     <div className="min-h-screen mx-auto">
       <Header />
 
-      <main className="px-4 py-12 space-y-5 mx-auto ">
+      <main className="px-4 py-12 space-y-5 mx-auto mt-4">
         {/* Hero Carousel */}
         <Carousel
           className="w-full pt-8 md:w-4/5 md:mx-auto"

@@ -82,6 +82,17 @@ export function ShopDetailsPage() {
         </section>
 
         <section className="space-y-4">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
+            <input
+              type="text"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search for the style you want"
+              className="w-full pl-10 pr-4 py-3 bg-transparent border border-border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+            />
+          </div>
+
           <div className="flex items-center justify-between">
             <p className="text-base font-semibold">Service Category</p>
             <div className="flex items-center gap-2 text-sm">
@@ -102,17 +113,6 @@ export function ShopDetailsPage() {
                 Male
               </span>
             </div>
-          </div>
-
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
-            <input
-              type="text"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search for the style you want"
-              className="w-full pl-10 pr-4 py-3 bg-transparent border border-border rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
-            />
           </div>
 
           <div className="rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-500 to-orange-500 text-black p-4 shadow">

@@ -7,7 +7,7 @@ import { useUserStore } from "../store/useUserStore"
 import { Button } from "@/components/ui/button"
 
 export function Header() {
-  const { location, points, cartCount, notificationsCount } = useUserStore()
+  const { location, cartCount, notificationsCount } = useUserStore()
   const [isScrolled, setIsScrolled] = useState(false)
   const navigate = useNavigate()
 
@@ -20,7 +20,7 @@ export function Header() {
   return (
     <header
       className={`sticky top-[env(safe-area-inset-top)] md:top-16 z-40 transition-colors duration-300  ${
-        isScrolled ? "bg-card/60 backdrop-blur-md border-b border-border/50" : "md:bg-transparent bg-card/60"
+        isScrolled ? "bg-card border-b border-border/50" : "md:bg-transparent bg-card"
       }`}
     >
       <div className="w-full">
@@ -79,15 +79,13 @@ export function Header() {
                 )}
               </Button>
 
-              {/* Points */}
+              {/* Profile Icon */}
               <button
-                onClick={() => navigate('/refer-earn-details')}
-                className="h-9 w-9 sm:h-10 sm:w-10 rounded-full border-2 border-yellow-400 flex items-center justify-center bg-transparent hover:bg-yellow-400/10 cursor-pointer transition-colors"
-                aria-label={`Points: ${points}`}
+                onClick={() => navigate('/profile')}
+                className="h-9 w-9 sm:h-10 sm:w-10 rounded-full bg-gray-400 flex items-center justify-center shrink-0 hover:opacity-90 transition-opacity cursor-pointer"
+                aria-label="Open profile"
               >
-                <span className="text-[10px] sm:text-[11px] font-bold text-yellow-400 leading-none">
-                  {points > 999 ? `${(points / 1000).toFixed(points >= 995 ? 0 : 1)}k` : points}
-                </span>
+                <span className="text-base sm:text-lg">👤</span>
               </button>
             </div>
           </div>

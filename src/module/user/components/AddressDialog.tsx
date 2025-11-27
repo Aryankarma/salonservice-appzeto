@@ -146,6 +146,7 @@ export function AddressDialog({ open, onOpenChange }: AddressDialogProps) {
                     type="tel"
                     value={formData.phone || ''}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    maxLength={10}
                     className="w-full px-3 py-2 bg-background border border-border rounded-md text-foreground text-left focus:outline-none focus:ring-2 focus:ring-yellow-400"
                     placeholder="Enter phone number"
                   />

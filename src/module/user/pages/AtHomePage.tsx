@@ -124,17 +124,19 @@ export function AtHomePage() {
   return (
     <div className="min-h-screen bg-background pb-24 text-foreground">
       {/* Banner Section */}
-      <div className="relative w-full h-64 overflow-hidden bg-gradient-to-r from-background to-secondary/20">
-        <div className="absolute inset-0 flex items-center justify-between px-6">
-          <div className="z-10 max-w-[60%] space-y-2">
-            <h1 className="text-3xl font-bold leading-tight">
+      <div className="relative w-full min-h-[200px] sm:h-64 overflow-hidden bg-gradient-to-r from-background to-secondary/20">
+        {/* Overlay for better text contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-transparent z-0"></div>
+        <div className="relative z-10 flex items-center justify-between px-4 sm:px-6 py-6 sm:py-0 min-h-[200px] sm:h-full">
+          <div className="z-20 max-w-[65%] sm:max-w-[60%] space-y-2 pr-2">
+            <h1 className="text-xl sm:text-2xl md:text-3xl font-bold leading-tight text-foreground">
               Transform your look <span className="text-primary">At-Home !</span>
             </h1>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-xs sm:text-sm text-foreground/90">
               Get professional grooming services with Billu's Salon App.
             </p>
           </div>
-          <div className="relative w-[40%] h-full">
+          <div className="relative w-[35%] sm:w-[40%] h-full min-h-[200px] sm:min-h-0">
             {/* Placeholder for the barber/stylist image from screenshot */}
             <img
               src={selectedGender === 'male' 
@@ -143,13 +145,25 @@ export function AtHomePage() {
               }
               alt={selectedGender === 'male' ? "Barber" : "Stylist"}
               className="object-cover w-full h-full opacity-90 mask-image-gradient"
-              style={{ maskImage: 'linear-gradient(to right, transparent, black 20%)', WebkitMaskImage: 'linear-gradient(to right, transparent, black 20%)' }}
+              style={{ maskImage: 'linear-gradient(to right, transparent, black 30%)', WebkitMaskImage: 'linear-gradient(to right, transparent, black 30%)' }}
             />
           </div>
         </div>
       </div>
 
       <div className="px-4 mt-6 space-y-8">
+        {/* Search Bar */}
+        <div className="pt-2">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder="Search"
+              className="w-full h-12 pl-10 pr-4 rounded-xl bg-card border border-border focus:outline-none focus:border-primary text-foreground placeholder:text-muted-foreground"
+            />
+          </div>
+        </div>
+
         {/* Gender Selection */}
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-semibold text-foreground">Select Gender</h3>
@@ -265,18 +279,6 @@ export function AtHomePage() {
         }
       `}</style>
     </section>
-
-        {/* Search Bar */}
-        <div className="pt-2">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-            <input
-              type="text"
-              placeholder="Search"
-              className="w-full h-12 pl-10 pr-4 rounded-xl bg-card border border-border focus:outline-none focus:border-primary text-foreground placeholder:text-muted-foreground"
-            />
-          </div>
-        </div>
 
         <div className="pt-6 text-left">
           <ServiceListing selectedGender={selectedGender} />
