@@ -103,7 +103,7 @@ export function AddressDialog({ open, onOpenChange }: AddressDialogProps) {
           {!isAddingNew && (
             <Button
               onClick={() => setIsAddingNew(true)}
-              className="w-full border border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-gray-900 justify-start"
+              className="w-full border border-yellow-400 text-yellow-400 hover:bg-yellow-400/20 hover:text-yellow-400 justify-start"
               variant="outline"
             >
               <Plus className="w-4 h-4 mr-2" />
@@ -250,7 +250,8 @@ export function AddressDialog({ open, onOpenChange }: AddressDialogProps) {
                 <div className="flex gap-2 pt-2">
                   <Button
                     onClick={handleSave}
-                    className="flex-1 bg-yellow-400 text-gray-900 hover:bg-yellow-500 justify-start"
+                    variant="outline"
+                    className="flex-1 border-yellow-400 text-yellow-400 hover:bg-yellow-400/20 hover:text-yellow-400 justify-start"
                   >
                     Save Address
                   </Button>
@@ -329,7 +330,7 @@ export function AddressDialog({ open, onOpenChange }: AddressDialogProps) {
                       onClick={() => handleSelectAddress(address.id)}
                       variant="outline"
                       size="sm"
-                      className="w-full border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-gray-900 justify-start"
+                      className="w-full border-yellow-400 text-yellow-400 hover:bg-yellow-400/20 hover:text-yellow-400 justify-start"
                     >
                       Select Address
                     </Button>

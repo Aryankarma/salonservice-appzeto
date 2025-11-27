@@ -1,8 +1,17 @@
 import { useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
+import { useUserStore } from '../store/useUserStore'
 
 export function ReferEarnHeader() {
   const navigate = useNavigate()
+  const { points } = useUserStore()
+
+  const formatPoints = (points: number) => {
+    if (points >= 1000) {
+      return `${(points / 1000).toFixed(points >= 995 ? 0 : 1)}k`
+    }
+    return points.toString()
+  }
 
   return (
     <div className="sticky top-0 z-40 bg-[#060606] border-b border-[#3a3a3a]">
@@ -20,14 +29,15 @@ export function ReferEarnHeader() {
         <h2 className="text-xs font-normal text-[#f5f5f5] leading-tight">Give One & Get One</h2>
 
         <div className="ml-auto">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-9 w-9 rounded-full bg-yellow-400/10 text-yellow-400 hover:bg-yellow-400/20 border border-yellow-400/20"
-            aria-label="FAQ"
+          <button
+            onClick={() => navigate('/refer-earn-details')}
+            className="h-9 w-9 sm:h-10 sm:w-10 rounded-full border-2 border-yellow-400 flex items-center justify-center bg-transparent hover:bg-yellow-400/10 cursor-pointer transition-colors"
+            aria-label={`Points: ${points}`}
           >
-            <span className="text-[10px] font-semibold">FAQ</span>
-          </Button>
+            <span className="text-[10px] sm:text-[11px] font-bold text-yellow-400 leading-none">
+              {formatPoints(points)}
+            </span>
+          </button>
         </div>
       </div>
     </div>

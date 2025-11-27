@@ -25,9 +25,53 @@ interface AddressState {
   getDefaultAddress: () => Address | null;
 }
 
+// LocalStorage keys
+const STORAGE_KEY_ADDRESSES = 'salon_app_addresses';
+const STORAGE_KEY_SELECTED_ADDRESS = 'salon_app_selected_address_id';
+
+// Helper functions for localStorage
+const loadAddressesFromStorage = (): Address[] => {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY_ADDRESSES);
+    return stored ? JSON.parse(stored) : [];
+  } catch (error) {
+    console.error('Error loading addresses from localStorage:', error);
+    return [];
+  }
+};
+
+const saveAddressesToStorage = (addresses: Address[]) => {
+  try {
+    localStorage.setItem(STORAGE_KEY_ADDRESSES, JSON.stringify(addresses));
+  } catch (error) {
+    console.error('Error saving addresses to localStorage:', error);
+  }
+};
+
+const loadSelectedAddressIdFromStorage = (): string | null => {
+  try {
+    return localStorage.getItem(STORAGE_KEY_SELECTED_ADDRESS);
+  } catch (error) {
+    console.error('Error loading selected address ID from localStorage:', error);
+    return null;
+  }
+};
+
+const saveSelectedAddressIdToStorage = (id: string | null) => {
+  try {
+    if (id) {
+      localStorage.setItem(STORAGE_KEY_SELECTED_ADDRESS, id);
+    } else {
+      localStorage.removeItem(STORAGE_KEY_SELECTED_ADDRESS);
+    }
+  } catch (error) {
+    console.error('Error saving selected address ID to localStorage:', error);
+  }
+};
+
 export const useAddressStore = create<AddressState>((set, get) => ({
-  addresses: [],
-  selectedAddressId: null,
+  addresses: loadAddressesFromStorage(),
+  selectedAddressId: loadSelectedAddressIdFromStorage(),
   
   addAddress: (address) => {
     const newAddress: Address = {
@@ -43,14 +87,19 @@ export const useAddressStore = create<AddressState>((set, get) => ({
         ...addr,
         isDefault: false,
       }));
+      const finalAddresses = [...updatedAddresses, newAddress];
+      saveAddressesToStorage(finalAddresses);
+      saveSelectedAddressIdToStorage(newAddress.id);
       set({
-        addresses: [...updatedAddresses, newAddress],
+        addresses: finalAddresses,
         selectedAddressId: newAddress.id,
       });
     } else {
       newAddress.isDefault = false;
+      const finalAddresses = [...get().addresses, newAddress];
+      saveAddressesToStorage(finalAddresses);
       set({
-        addresses: [...get().addresses, newAddress],
+        addresses: finalAddresses,
       });
     }
   },
@@ -72,6 +121,7 @@ export const useAddressStore = create<AddressState>((set, get) => ({
       return addr;
     });
     
+    saveAddressesToStorage(addresses);
     set({ addresses });
   },
   
@@ -92,10 +142,13 @@ export const useAddressStore = create<AddressState>((set, get) => ({
       }
     }
     
+    saveAddressesToStorage(addresses);
+    saveSelectedAddressIdToStorage(selectedAddressId);
     set({ addresses, selectedAddressId });
   },
   
   setSelectedAddress: (id) => {
+    saveSelectedAddressIdToStorage(id);
     set({ selectedAddressId: id });
   },
   
@@ -104,6 +157,8 @@ export const useAddressStore = create<AddressState>((set, get) => ({
       ...addr,
       isDefault: addr.id === id,
     }));
+    saveAddressesToStorage(addresses);
+    saveSelectedAddressIdToStorage(id);
     set({ addresses, selectedAddressId: id });
   },
   

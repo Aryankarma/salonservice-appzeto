@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Phone, Pencil, Bell, ShoppingCart, Settings, MapPin, Heart, Percent, Users, Headphones } from "lucide-react";
+import { ArrowLeft, Phone, Pencil, Bell, ShoppingCart, Settings, MapPin, Heart, Percent, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useProfileStore, type ServicePreference } from "../store/useProfileStore";
 import { useUserStore } from "../store/useUserStore";
@@ -8,7 +8,14 @@ import { useRef } from "react";
 export function ProfilePage() {
   const navigate = useNavigate();
   const { phoneNumber, membershipId, avatarUrl, servicePreference, setAvatarUrl, setServicePreference } = useProfileStore();
-  const { notificationsCount } = useUserStore();
+  const { notificationsCount, points } = useUserStore();
+
+  const formatPoints = (points: number) => {
+    if (points >= 1000) {
+      return `${(points / 1000).toFixed(points >= 995 ? 0 : 1)}k`
+    }
+    return points.toString()
+  }
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleAvatarClick = () => {
@@ -72,7 +79,7 @@ export function ProfilePage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="sticky top-0 z-40 bg-transparent border-b border-border">
+      <div className="sticky top-0 z-40 bg-background border-b border-border">
         <div className="flex items-center justify-between px-4 py-3">
           <Button
             variant="outline"
@@ -83,14 +90,15 @@ export function ProfilePage() {
             <ArrowLeft className="h-5 w-5" />
           </Button>
           <h4 className="text-md font-semibold text-foreground text-left">My Profile</h4>
-          <Button
-            variant="outline"
-            size="icon"
-            className="h-10 w-10 text-pink-400 hover:text-pink-300"
-            aria-label="Customer Support"
+          <button
+            onClick={() => navigate('/refer-earn-details')}
+            className="h-9 w-9 sm:h-10 sm:w-10 rounded-full border-2 border-yellow-400 flex items-center justify-center bg-transparent hover:bg-yellow-400/10 cursor-pointer transition-colors"
+            aria-label={`Points: ${points}`}
           >
-            <Headphones className="h-5 w-5" />
-          </Button>
+            <span className="text-[10px] sm:text-[11px] font-bold text-yellow-400 leading-none">
+              {formatPoints(points)}
+            </span>
+          </button>
         </div>
       </div>
 

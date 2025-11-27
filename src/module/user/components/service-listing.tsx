@@ -136,7 +136,7 @@ export function ServiceListing({ selectedGender = 'male' }: ServiceListingProps)
                 <div className="flex items-center gap-4 mb-2">
                   <button
                     onClick={() => handleAdd(service)}
-                    className="py-1 px-3 rounded-sm text-xs bg-transparent border border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-gray-900 hover:border-yellow-400 transition-colors font-semibold"
+                    className="py-1 px-3 rounded-sm text-xs bg-transparent border border-yellow-400 text-yellow-400 hover:bg-yellow-400/20 hover:text-yellow-400 hover:border-yellow-400 transition-colors font-semibold"
                   >
                     Add
                   </button>
