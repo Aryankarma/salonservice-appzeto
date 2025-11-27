@@ -100,7 +100,7 @@ export function ReferEarnPage() {
       </div>
 
       {/* CTA Button */}
-      <div className="fixed bottom-0 left-0 right-0 p-4 bg-[#060606] border-t border-[#3a3a3a] z-30">
+      <div className="fixed bottom-0 left-0 right-0 p-4 bg-[#060606] z-30">
         <Button
           className="w-full h-12 bg-[#151515] text-white hover:bg-[#202020] font-semibold text-base rounded-lg border-0"
           onClick={() => {

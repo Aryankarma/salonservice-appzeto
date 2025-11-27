@@ -258,7 +258,7 @@ export function AtHomePage() {
                 <span className="text-xl font-bold text-yellow-400">₹ {pkg.price}</span>
                 <button
                   onClick={() => handleBuyNow(pkg)}
-                  className="bg-transparent border border-yellow-400 text-yellow-400 flex align-center items-center justify-center rounded-lg cursor-pointer text-md hover:bg-yellow-400 hover:text-gray-900 hover:border-yellow-400 font-semibold px-6 h-9 text-md transition-colors"
+                  className="bg-transparent border border-yellow-400 text-yellow-400 flex align-center items-center justify-center rounded-lg cursor-pointer text-md hover:bg-yellow-400/20 hover:text-yellow-400 hover:border-yellow-400 font-semibold px-6 h-9 text-md transition-colors"
                 >
                   Buy Now
                 </button>
