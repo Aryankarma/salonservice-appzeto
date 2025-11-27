@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { ChevronRight, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {ServiceListing} from '../components/service-listing';
+import { useNavigate } from 'react-router-dom';
+import { useCartStore } from '../store/useCartStore';
 import femaleservice1 from '@/assets/atsalon/femaleservice1.png';
 import femaleservice2 from '@/assets/atsalon/femaleservice2.png';
 import femaleservice3 from '@/assets/atsalon/femaleservice3.png';
@@ -96,11 +98,28 @@ const femalePackages = [
 ];
 
 export function AtHomePage() {
+  const navigate = useNavigate();
+  const { addItem } = useCartStore();
   const [selectedGender, setSelectedGender] = useState<'male' | 'female'>('male');
 
   // Filter categories and packages based on selected gender
   const currentCategories = selectedGender === 'male' ? maleCategories : femaleCategories;
   const currentPackages = selectedGender === 'male' ? malePackages : femalePackages;
+
+  const handleBuyNow = (pkg: typeof currentPackages[0]) => {
+    const packageItem = {
+      id: pkg.id,
+      title: pkg.title,
+      description: pkg.description,
+      image: pkg.image,
+      price: parseInt(pkg.price),
+      duration: 60, // Default duration
+      overview: [],
+      howItWorks: [],
+    };
+    addItem(packageItem, 1, selectedGender);
+    navigate('/order-summary');
+  };
 
   return (
     <div className="min-h-screen bg-background pb-24 text-foreground">
@@ -223,9 +242,12 @@ export function AtHomePage() {
               {/* Price and Button */}
               <div className="flex items-center justify-between">
                 <span className="text-xl font-bold text-yellow-400">₹ {pkg.price}</span>
-                <div className="bg-yellow-400 flex align-center items-center justify-center rounded-lg cursor-pointer text-md text-gray-900   :bg-yellow-300 font-semibold px-6 h-9 text-md">
+                <button
+                  onClick={() => handleBuyNow(pkg)}
+                  className="bg-transparent border border-yellow-400 text-yellow-400 flex align-center items-center justify-center rounded-lg cursor-pointer text-md hover:bg-yellow-400 hover:text-gray-900 hover:border-yellow-400 font-semibold px-6 h-9 text-md transition-colors"
+                >
                   Buy Now
-                </div>
+                </button>
               </div>
             </div>
           </div>

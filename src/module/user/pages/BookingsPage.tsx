@@ -5,6 +5,7 @@ import { BookingsHeader } from '../components/BookingsHeader';
 import { BookingsTabs } from '../components/BookingsTabs';
 import { BookingCard } from '../components/BookingCard';
 import { useNavigate } from 'react-router-dom';
+import { useBookingStore } from '../store/useBookingStore';
 
 type BookingTabType = 'Upcoming' | 'Completed' | 'Cancelled' | 'Missed'
 type SortOption = 'creation' | 'booking'
@@ -15,23 +16,27 @@ export function BookingsPage() {
   const [selectedSort, setSelectedSort] = useState<SortOption>('creation');
   const [pendingSort, setPendingSort] = useState<SortOption>('creation');
   const navigate = useNavigate();
+  const { getBookings } = useBookingStore();
+
+  // Combine mock bookings with store bookings
+  const allBookings = [...mockBookings, ...getBookings()];
 
   const getBookingsByStatus = (status: string) => {
     switch (status) {
       case 'Upcoming':
-        return mockBookings.filter((b) => b.status === 'upcoming');
+        return allBookings.filter((b) => b.status === 'upcoming');
       case 'Completed':
-        return mockBookings.filter((b) => b.status === 'completed');
+        return allBookings.filter((b) => b.status === 'completed');
       case 'Cancelled':
-        return mockBookings.filter((b) => b.status === 'cancelled');
+        return allBookings.filter((b) => b.status === 'cancelled');
       case 'Missed':
-        return mockBookings.filter((b) => b.status === 'missed');
+        return allBookings.filter((b) => b.status === 'missed');
       default:
         return [];
     }
   };
 
-  const sortBookings = (bookings: typeof mockBookings, sortBy: SortOption) => {
+  const sortBookings = (bookings: typeof allBookings, sortBy: SortOption) => {
     const toDate = (booking: (typeof mockBookings)[number]) =>
       new Date(`${booking.date} ${booking.time}`)
 

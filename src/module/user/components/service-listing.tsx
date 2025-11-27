@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useNavigate } from "react-router-dom"
+import { useCartStore } from "../store/useCartStore"
 
 interface Service {
   id: string
@@ -86,14 +87,23 @@ interface ServiceListingProps {
 }
 
 export function ServiceListing({ selectedGender = 'male' }: ServiceListingProps) {
+  const navigate = useNavigate();
+  const { addItem } = useCartStore();
   const currentServices = selectedGender === 'male' ? maleServices : femaleServices;
-  const [, setQuantities] = useState<Record<string, number>>({})
 
-  const handleQuantityChange = (id: string, change: number) => {
-    setQuantities((prev) => ({
-      ...prev,
-      [id]: Math.max(0, (prev[id] || 0) + change),
-    }))
+  const handleAdd = (service: Service) => {
+    const serviceItem = {
+      id: service.id,
+      title: service.title,
+      description: service.description,
+      image: service.image,
+      price: service.price,
+      duration: service.duration,
+      overview: [],
+      howItWorks: [],
+    };
+    addItem(serviceItem, 1, selectedGender);
+    navigate('/order-summary');
   }
 
   return (
@@ -125,8 +135,8 @@ export function ServiceListing({ selectedGender = 'male' }: ServiceListingProps)
                 {/* Quantity Controls */}
                 <div className="flex items-center gap-4 mb-2">
                   <button
-                    onClick={() => handleQuantityChange(service.id, 1)}
-                    className="py-0 px-1 rounded-sm text-xs !bg-background "
+                    onClick={() => handleAdd(service)}
+                    className="py-1 px-3 rounded-sm text-xs bg-transparent border border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-gray-900 hover:border-yellow-400 transition-colors font-semibold"
                   >
                     Add
                   </button>
