@@ -2,7 +2,6 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Minus, Plus } from 'lucide-react';
 import { useCartStore } from '../store/useCartStore';
 import { Button } from '@/components/ui/button';
-import { Header } from '../components/Header';
 import { AddressDialog } from '../components/AddressDialog';
 import { useState } from 'react';
 import { useAddressStore } from '../store/useAddressStore';
@@ -29,8 +28,6 @@ export function OrderSummaryPage() {
 
     return (
         <div className="min-h-screen bg-background">
-            <Header />
-
             <main className="p-3 space-y-6 pb-40 md:pb-32">
                 {/* Header */}
                 <div className="flex items-center gap-4 border-b border-border pb-2">

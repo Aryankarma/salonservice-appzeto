@@ -1,4 +1,3 @@
-import { Header } from '../components/Header';
 import { mockSalons } from '../services/mockData';
 import { Card, CardContent, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -119,12 +118,10 @@ export function AtSalonPage() {
 
   return (
     <div className="min-h-screen bg-background pb-20">
-      <Header />
-
       <main className="px-4 py-4 space-y-4">
         {/* Hero Carousel */}
         <Carousel
-          className="w-full"
+          className="w-full md:w-4/5 md:mx-auto mt-8"
           opts={{
             align: 'start',
             loop: true,
@@ -229,8 +226,8 @@ export function AtSalonPage() {
           </div>
         </section>
 
-        {/* Search and Filter */}
-        <div className="flex gap-2">
+        {/* Search and Filter - Mobile View */}
+        <div className="flex gap-2 md:hidden">
           <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <input
@@ -241,13 +238,13 @@ export function AtSalonPage() {
               className="w-full pl-10 pr-4 py-2 bg-card border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
-          <Button variant="outline" size="icon" className="w-10 h-10">
+          <Button variant="outline" size="icon" className="w-10 h-10 flex-shrink-0">
             <Filter className="w-4 h-4" />
           </Button>
         </div>
 
-        {/* Category Filters */}
-        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+        {/* Category Filters - Mobile View */}
+        <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide md:hidden">
           {['All', 'Hair', 'Skin', 'Nails', 'Spa'].map((category) => (
             <Button
               key={category}
@@ -261,9 +258,45 @@ export function AtSalonPage() {
           ))}
         </div>
 
+        {/* Search and Filter - Desktop View */}
+        <div className="hidden md:flex md:items-center md:justify-between">
+          <div className="flex-1 relative md:max-w-lg">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder="Search for the style you want..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2 bg-card border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            />
+          </div>
+          <div className="flex items-center gap-2 md:gap-4">
+            <div className="flex gap-2 overflow-x-auto scrollbar-hide">
+              {['All', 'Hair', 'Skin', 'Nails', 'Spa'].map((category) => (
+                <Button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  variant="outline"
+                  size="sm"
+                  className={`whitespace-nowrap ${
+                    selectedCategory === category
+                      ? 'border-yellow-400 text-yellow-400 bg-yellow-400/10'
+                      : ''
+                  }`}
+                >
+                  {category}
+                </Button>
+              ))}
+            </div>
+            <Button variant="outline" size="icon" className="w-10 h-10 flex-shrink-0">
+              <Filter className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+
         {/* Salons List */}
         <section>
-          <div className="space-y-4">
+          <div className="space-y-4 md:grid md:grid-cols-3 md:gap-4 md:space-y-0">
             {filteredSalons.length > 0 ? (
               filteredSalons.map((salon, index) => (
                 <Card key={salon.id} className="cursor-pointer hover:bg-muted transition-colors py-2">
@@ -310,7 +343,7 @@ export function AtSalonPage() {
                 </Card>
               ))
             ) : (
-              <div className="text-center py-8 text-muted-foreground">
+              <div className="text-center py-8 text-muted-foreground md:col-span-3">
                 No salons found matching your criteria.
               </div>
             )}

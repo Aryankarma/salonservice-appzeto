@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ChevronRight, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Header } from '../components/Header';
 import {ServiceListing} from '../components/service-listing';
 import femaleservice1 from '@/assets/atsalon/femaleservice1.png';
 import femaleservice2 from '@/assets/atsalon/femaleservice2.png';
@@ -105,7 +104,6 @@ export function AtHomePage() {
 
   return (
     <div className="min-h-screen bg-background pb-24 text-foreground">
-      <Header />
       {/* Banner Section */}
       <div className="relative w-full h-64 overflow-hidden bg-gradient-to-r from-background to-secondary/20">
         <div className="absolute inset-0 flex items-center justify-between px-6">

@@ -100,7 +100,7 @@ export function ServiceListing({ selectedGender = 'male' }: ServiceListingProps)
     <div className="space-y-4">
       <h2 className="text-lg font-semibold text-foreground">Haircut & styling (13)</h2>
 
-      <div className="space-y-3">
+      <div className="space-y-3 md:grid md:grid-cols-3 md:gap-4 md:space-y-0">
         {currentServices.map((service) => (
           <div
             key={service.id}

@@ -8,6 +8,7 @@ import { ReferEarnDetailsPage } from './module/user/pages/ReferEarnDetailsPage'
 import { ShopDetailsPage } from './module/user/pages/ShopDetailsPage'
 import { OrderSummaryPage } from './module/user/pages/OrderSummaryPage'
 import { ProfilePage } from './module/user/pages/ProfilePage'
+import { SpaPage } from './module/user/pages/SpaPage'
 import { BottomNav } from './module/user/components/BottomNav'
 import './App.css'
 
@@ -27,6 +28,7 @@ function App() {
             <Route path="/at-salon" element={<AtSalonPage />} />
             <Route path="/at-home" element={<AtHomePage />} />
             <Route path="/bookings" element={<BookingsPage />} />
+            <Route path="/spa" element={<SpaPage />} />
             <Route path="/refer-earn" element={<ReferEarnPage />} />
             <Route path="/refer-earn-details" element={<ReferEarnDetailsPage />} />
             <Route path="/shops/:salonId" element={<ShopDetailsPage />} />

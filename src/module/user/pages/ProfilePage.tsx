@@ -66,8 +66,7 @@ export function ProfilePage() {
   };
 
   const handleReferEarnClick = () => {
-    // Navigate to refer & earn page
-    console.log("Refer & Earn clicked");
+    navigate("/refer-earn");
   };
 
   return (

@@ -74,7 +74,7 @@ export function HomePage() {
       <main className="px-4 py-12 space-y-5 mx-auto ">
         {/* Hero Carousel */}
         <Carousel
-          className="w-full"
+          className="w-full pt-8 md:w-4/5 md:mx-auto"
           opts={{
             align: 'start',
             loop: true,
@@ -177,7 +177,7 @@ export function HomePage() {
                           : deal.title.includes("Skin")
                             ? "Skin Services"
                             : "Services"}
-                      </span>
+                      </span> 
                     </div>
 
                     {/* Brand */}
@@ -235,6 +235,10 @@ export function HomePage() {
               { id: '2', image: service2, name: 'Service 2' },
               { id: '3', image: service3, name: 'Service 3' },
               { id: '4', image: service4, name: 'Service 4' },
+              { id: '5', image: service1, name: 'Service 1' },
+              { id: '6', image: service2, name: 'Service 2' },
+              { id: '7', image: service3, name: 'Service 3' },
+              { id: '8', image: service4, name: 'Service 4' },
             ].map((service) => (
               <div
                 key={service.id}
@@ -338,8 +342,8 @@ export function HomePage() {
             </Link>
           </div>
 
-          {/* 2 Column Grid */}
-          <div className="grid grid-cols-2 gap-4">
+          {/* Responsive Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
             {popularAtHomeServicePackages.map((pkg) => (
               <div
                 key={pkg.id}
@@ -355,7 +359,7 @@ export function HomePage() {
                 </div>
 
                 {/* Content */}
-                <div className="p-2 space-y-1 flex flex-col flex-1">
+                <div className="p-2 space-y-1 flex flex-col flex-1 md:p-4 md:space-y-2">
                   {/* Title */}
                   <h4 className="text-sm font-bold text-foreground">
                     {pkg.title}
@@ -414,7 +418,7 @@ export function HomePage() {
 
         {/* Explore Products Section - Dark Theme with Yellow */}
         <section>
-          <div className="rounded-2xl overflow-hidden">
+          <div className="rounded-2xl overflow-hidden md:w-3/5 md:mx-auto my-16">
             <img
               src={ShopNowImage}
               alt="Carousel 2"

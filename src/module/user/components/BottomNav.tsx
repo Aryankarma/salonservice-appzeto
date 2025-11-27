@@ -1,4 +1,4 @@
-import { Building2, House, Calendar, Gift } from 'lucide-react'
+import { Building2, House, Calendar, Flower2 } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 
@@ -7,7 +7,7 @@ const navItems = [
   { path: '/at-salon', icon: Building2, label: 'At Salon' },
   { path: '/at-home', icon: House, label: 'At Home' },
   { path: '/bookings', icon: Calendar, label: 'Bookings' },
-  { path: '/refer-earn', icon: Gift, label: 'Refer & Earn' },
+  { path: '/spa', icon: Flower2, label: 'Spa' },
 ]
 
 export function BottomNav() {
@@ -44,7 +44,7 @@ export function BottomNav() {
               {item.isBrand ? (
                 <div
                   className={cn(
-                    'w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg font-serif transition-all duration-200',
+                    'md:hidden w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg font-serif transition-all duration-200',
                     isActive
                       ? 'bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.4)]'
                       : 'text-yellow-400'
@@ -56,7 +56,7 @@ export function BottomNav() {
                 Icon && (
                   <div
                     className={cn(
-                      'w-8 h-8 rounded-full flex items-center justify-center transition-all',
+                      'md:hidden w-8 h-8 rounded-full flex items-center justify-center transition-all',
                       isActive
                         ? 'bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.35)]'
                         : 'text-yellow-400/80'

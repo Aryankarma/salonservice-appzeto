@@ -85,6 +85,38 @@ export const mockDeals: Deal[] = [
     color: 'bg-rose-400', // Pinkish
     dayInfo: 'Mon-Fri',
   },
+  {
+    id: '4',
+    title: 'UPTO 70% OFF on Bridal Packages',
+    description: 'Luxury bridal prep with senior artists',
+    salon: {
+      id: 's4',
+      name: 'Dasho Signature Bridal Studio',
+      location: 'SCO 42, South City, Gurugram',
+      distance: 642.12,
+      rating: 4.9,
+      price: 100,
+    },
+    discount: '70% OFF',
+    color: 'bg-indigo-600',
+    dayInfo: 'Weekends',
+  },
+  {
+    id: '5',
+    title: 'FLASH 60% OFF on Nail Art',
+    description: 'Premium gel & chrome nail art combos',
+    salon: {
+      id: 's5',
+      name: 'Dasho Luxe Nail Bar',
+      location: 'DLF Phase 4, Gurugram',
+      distance: 645.44,
+      rating: 4.7,
+      price: 100,
+    },
+    discount: '60% OFF',
+    color: 'bg-emerald-600',
+    dayInfo: 'Limited Slots',
+  },
 ];
 
 export const mockSalons: Salon[] = [
@@ -361,6 +393,13 @@ export const popularAtHomeServices: AtHomeService[] = [
     duration: 45,
     price: 799,
   },
+  {
+    id: 'ah6',
+    name: 'Detan & Glow Ritual',
+    image: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=300',
+    duration: 70,
+    price: 999,
+  }
 ];
 
 export const popularAtHomeServicePackages: AtHomeServicePackage[] = [
