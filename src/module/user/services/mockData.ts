@@ -26,7 +26,7 @@ export interface Booking {
   service: string;
   date: string;
   time: string;
-  status: 'upcoming' | 'completed' | 'cancelled';
+  status: 'upcoming' | 'completed' | 'cancelled' | 'missed';
   type: 'at-salon' | 'at-home';
 }
 
@@ -193,7 +193,7 @@ export const mockSalons: Salon[] = [
 export const mockBookings: Booking[] = [
   {
     id: 'b1',
-    salonName: 'indistylo Sapphire',
+    salonName: 'IndiStylo Sapphire',
     service: 'Haircut & Styling',
     date: '2024-01-20',
     time: '10:00 AM',
@@ -211,11 +211,65 @@ export const mockBookings: Booking[] = [
   },
   {
     id: 'b3',
-    salonName: 'indistylo Urbana',
+    salonName: 'IndiStylo Urbana',
     service: 'Hair Spa',
     date: '2024-01-15',
     time: '11:00 AM',
     status: 'completed',
+    type: 'at-salon',
+  },
+  {
+    id: 'b4',
+    salonName: 'IndiStylo City Center',
+    service: 'Haircut & Beard Trim',
+    date: '2024-01-12',
+    time: '3:00 PM',
+    status: 'cancelled',
+    type: 'at-salon',
+  },
+  {
+    id: 'b5',
+    salonName: 'Home Service',
+    service: 'Full Body Massage',
+    date: '2024-01-10',
+    time: '4:00 PM',
+    status: 'missed',
+    type: 'at-home',
+  },
+  {
+    id: 'b6',
+    salonName: 'IndiStylo Platinum',
+    service: 'Keratin Treatment',
+    date: '2024-02-05',
+    time: '1:30 PM',
+    status: 'upcoming',
+    type: 'at-salon',
+  },
+  {
+    id: 'b7',
+    salonName: 'IndiStylo Elite',
+    service: 'Bridal Makeup Trial',
+    date: '2023-12-28',
+    time: '9:00 AM',
+    status: 'completed',
+    type: 'at-salon',
+  },
+  {
+    id: 'b8',
+    salonName: 'Home Luxe Service',
+    service: 'Spa Pedicure',
+    date: '2024-01-25',
+    time: '5:30 PM',
+    status: 'cancelled',
+    type: 'at-home',
+  },
+  {
+    id: 'b9',
+    salonName: 'IndiStylo Signature',
+    service: 'Skin Glow Therapy',
+    date: '2024-01-08',
+    time: '12:00 PM',
+    status: 'missed',
     type: 'at-salon',
   },
 ];

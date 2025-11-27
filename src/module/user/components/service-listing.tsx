@@ -11,7 +11,7 @@ interface Service {
   image: string
 }
 
-const mockServices: Service[] = [
+const maleServices: Service[] = [
   {
     id: "1",
     title: "Haircut + Beard Trimming + Charcoal Facial",
@@ -46,7 +46,47 @@ const mockServices: Service[] = [
   },
 ]
 
-export function ServiceListing() {
+const femaleServices: Service[] = [
+  {
+    id: "1",
+    title: "Haircut + Styling + Facial Treatment",
+    description: "Professional beauty",
+    price: 1199,
+    duration: 120,
+    image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=200",
+  },
+  {
+    id: "2",
+    title: "Haircut + Hair Color + Facial",
+    description: "Complete makeover",
+    price: 1499,
+    duration: 135,
+    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=200",
+  },
+  {
+    id: "3",
+    title: "Haircut & Styling",
+    description: "Classic haircut",
+    price: 399,
+    duration: 45,
+    image: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=200",
+  },
+  {
+    id: "4",
+    title: "Haircut + Styling + 15 Minutes Head Massage",
+    description: "Relaxation package",
+    price: 649,
+    duration: 75,
+    image: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=200",
+  },
+]
+
+interface ServiceListingProps {
+  selectedGender?: 'male' | 'female'
+}
+
+export function ServiceListing({ selectedGender = 'male' }: ServiceListingProps) {
+  const currentServices = selectedGender === 'male' ? maleServices : femaleServices;
   const [, setQuantities] = useState<Record<string, number>>({})
 
   const handleQuantityChange = (id: string, change: number) => {
@@ -61,7 +101,7 @@ export function ServiceListing() {
       <h2 className="text-lg font-semibold text-foreground">Haircut & styling (13)</h2>
 
       <div className="space-y-3">
-        {mockServices.map((service) => (
+        {currentServices.map((service) => (
           <div
             key={service.id}
             className="flex gap-4 bg-card border border-gray-700 rounded-lg p-4 hover:border-yellow-400/50 transition-colors"

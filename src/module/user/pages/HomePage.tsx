@@ -13,7 +13,6 @@ import Autoplay from 'embla-carousel-autoplay';
 import carousel1 from '@/assets/heropage/carousel/carousel1.png';
 import carousel2 from '@/assets/heropage/carousel/carousel2.png';
 import carousel3 from '@/assets/heropage/carousel/carousel3.png';
-import ShopNowImage from '@/assets/heropage/shopnowimage.png';
 
 export function HomePage() {
   const autoplayPlugin = useRef(
@@ -172,17 +171,6 @@ export function HomePage() {
   })}
 </div>
 
-        </section>
-
-        {/* Explore Products Section - Dark Theme with Yellow */}
-        <section>
-        <div className="rounded-2xl overflow-hidden">
-                <img
-                  src={ShopNowImage}
-                  alt="Carousel 2"
-                  className="w-full h-auto object-cover"
-                />
-              </div>
         </section>
       </main>
     </div>

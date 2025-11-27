@@ -3,16 +3,29 @@ import { ChevronRight, Search } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Header } from '../components/Header';
 import {ServiceListing} from '../components/service-listing';
+import femaleservice1 from '@/assets/atsalon/femaleservice1.png';
+import femaleservice2 from '@/assets/atsalon/femaleservice2.png';
+import femaleservice3 from '@/assets/atsalon/femaleservice3.png';
+import femaleservice4 from '@/assets/atsalon/femaleservice4.png';
 
-// Mock Data
-const categories = [
+// Mock Data - Male Categories
+const maleCategories = [
   { id: 1, name: 'Haircut & styling', image: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=200' },
   { id: 2, name: 'Facials & Cleanups', image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&q=80&w=200' },
   { id: 3, name: 'Shave & Beard', image: 'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&q=80&w=200' },
   { id: 4, name: 'Hand & Feet', image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&q=80&w=200' },
 ];
 
-const packages = [
+// Mock Data - Female Categories
+const femaleCategories = [
+  { id: 1, name: 'Haircut & styling', image: femaleservice1 },
+  { id: 2, name: 'Facials & Cleanups', image: femaleservice2 },
+  { id: 3, name: 'Hair Color & Treatment', image: femaleservice3 },
+  { id: 4, name: 'Hand & Feet', image: femaleservice4 },
+];
+
+// Mock Data - Male Packages
+const malePackages = [
   {
     id: "1",
     title: "Classic Grooming",
@@ -47,8 +60,48 @@ const packages = [
   },
 ];
 
+// Mock Data - Female Packages
+const femalePackages = [
+  {
+    id: "1",
+    title: "Classic Beauty",
+    description: "Haircut & Styling\n10 Minutes Head Massage",
+    offerDetails: "Offer Details",
+    price: "599",
+    image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=200',
+  },
+  {
+    id: "2",
+    title: "Premium Glow",
+    description: "Haircut & Full Styling\n15 Minute Facial Treatment",
+    offerDetails: "Offer Details",
+    price: "649",
+    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=200',
+  },
+  {
+    id: "3",
+    title: "Elite Transformation",
+    description: "Complete Makeover\n30 Minute Spa & Treatment",
+    offerDetails: "Offer Details",
+    price: "899",
+    image: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=200',
+  },
+  {
+    id: "4",
+    title: "Luxury Package",
+    description: "Full Body Spa & Styling\nPersonal Beauty Session",
+    offerDetails: "Offer Details",
+    price: "1099",
+    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&q=80&w=200',
+  },
+];
+
 export function AtHomePage() {
   const [selectedGender, setSelectedGender] = useState<'male' | 'female'>('male');
+
+  // Filter categories and packages based on selected gender
+  const currentCategories = selectedGender === 'male' ? maleCategories : femaleCategories;
+  const currentPackages = selectedGender === 'male' ? malePackages : femalePackages;
 
   return (
     <div className="min-h-screen bg-background pb-24 text-foreground">
@@ -65,10 +118,13 @@ export function AtHomePage() {
             </p>
           </div>
           <div className="relative w-[40%] h-full">
-            {/* Placeholder for the barber image from screenshot */}
+            {/* Placeholder for the barber/stylist image from screenshot */}
             <img
-              src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=400"
-              alt="Barber"
+              src={selectedGender === 'male' 
+                ? "https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&q=80&w=400"
+                : "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&q=80&w=400"
+              }
+              alt={selectedGender === 'male' ? "Barber" : "Stylist"}
               className="object-cover w-full h-full opacity-90 mask-image-gradient"
               style={{ maskImage: 'linear-gradient(to right, transparent, black 20%)', WebkitMaskImage: 'linear-gradient(to right, transparent, black 20%)' }}
             />
@@ -119,7 +175,7 @@ export function AtHomePage() {
         {/* Categories */}
         <div className="space-y-4">
           <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
-            {categories.map((cat) => (
+            {currentCategories.map((cat) => (
               <div key={cat.id} className="flex flex-col items-center gap-2 min-w-[100px] cursor-pointer group">
                 <div className="w-24 h-24 rounded-2xl overflow-hidden bg-card border border-border group-hover:border-primary transition-colors">
                   <img src={cat.image} alt={cat.name} className="w-full h-full object-cover" />
@@ -141,7 +197,7 @@ export function AtHomePage() {
       </div>
 
       <div className="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide">
-        {packages.map((pkg) => (
+        {currentPackages.map((pkg) => (
           <div
             key={pkg.id}
             className="flex-shrink-0 w-80 bg-card border border-gray-700 rounded-xl overflow-hidden hover:border-yellow-400/50 transition-colors"
@@ -203,7 +259,7 @@ export function AtHomePage() {
         </div>
 
         <div className="pt-6 text-left">
-          <ServiceListing />
+          <ServiceListing selectedGender={selectedGender} />
         </div>
 
 
