@@ -19,7 +19,7 @@ export function BottomNav() {
       className={cn(
         'fixed left-0 right-0 z-50 bg-card safe-area-bottom',
         'bottom-0 md:bottom-auto md:top-0',
-        'border-t md:border-t-0 md:border-b border-border'
+        'md:border-b border-border'
       )}
     >
       <div className="flex items-center justify-around h-16 px-2">

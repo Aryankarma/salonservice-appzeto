@@ -302,7 +302,7 @@ export function HomePage() {
                     </div>
                     <Button
                       variant="outline"
-                      className="w-full bg-transparent text-yellow-400 border border-yellow-400 hover:bg-yellow-400 hover:text-gray-900 hover:border-yellow-400 font-semibold"
+                      className="w-full bg-transparent text-yellow-400 border border-yellow-400 hover:bg-yellow-400/20 hover:text-yellow-400 hover:border-yellow-400 font-semibold"
                       size="sm"
                       onClick={() => {
                         // Convert service to package format and add to cart
@@ -402,7 +402,7 @@ export function HomePage() {
                   <div className="mt-auto pt-2">
                     <Button
                       variant="outline"
-                      className="w-full bg-transparent text-yellow-400 border border-yellow-400 hover:bg-yellow-400 hover:text-gray-900 hover:border-yellow-400 font-semibold"
+                      className="w-full bg-transparent text-yellow-400 border border-yellow-400 hover:bg-yellow-400/20 hover:text-yellow-400 hover:border-yellow-400 font-semibold"
                       size="sm"
                       onClick={() => handleBuyNow(pkg.id)}
                     >
