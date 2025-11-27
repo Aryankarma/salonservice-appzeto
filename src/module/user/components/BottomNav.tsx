@@ -1,4 +1,4 @@
-import { Building2, House, Calendar, ShoppingBag } from 'lucide-react'
+import { Building2, House, Calendar, Gift } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 
@@ -7,7 +7,7 @@ const navItems = [
   { path: '/at-salon', icon: Building2, label: 'At Salon' },
   { path: '/at-home', icon: House, label: 'At Home' },
   { path: '/bookings', icon: Calendar, label: 'Bookings' },
-  { path: '/shop', icon: ShoppingBag, label: 'Shop' },
+  { path: '/refer-earn', icon: Gift, label: 'Refer & Earn' },
 ]
 
 export function BottomNav() {
@@ -38,7 +38,7 @@ export function BottomNav() {
                 'flex flex-col items-center justify-center gap-1 flex-1 h-14 mx-1 rounded-none transition-all duration-200 ease-out',
                 isActive
                   ? 'bg-yellow-400/10 text-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.2)]'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted/30'
+                  : 'text-yellow-400/70 hover:text-yellow-400 hover:bg-yellow-400/10'
               )}
             >
               {item.isBrand ? (
@@ -54,18 +54,22 @@ export function BottomNav() {
                 </div>
               ) : (
                 Icon && (
-                  <Icon
+                  <div
                     className={cn(
-                      'w-5 h-5 transition-all',
-                      isActive ? 'text-yellow-400' : ''
+                      'w-8 h-8 rounded-full flex items-center justify-center transition-all',
+                      isActive
+                        ? 'bg-yellow-400 text-black shadow-[0_0_10px_rgba(250,204,21,0.35)]'
+                        : 'text-yellow-400/80'
                     )}
-                  />
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
                 )
               )}
               <span
                 className={cn(
                   'text-[11px] font-medium transition-colors duration-150',
-                  isActive ? 'text-yellow-400' : ''
+                  isActive ? 'text-yellow-400' : 'text-yellow-400/80'
                 )}
               >
                 {item.label}

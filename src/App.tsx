@@ -3,7 +3,8 @@ import { HomePage } from './module/user/pages/HomePage'
 import { AtSalonPage } from './module/user/pages/AtSalonPage'
 import { AtHomePage } from './module/user/pages/AtHomePage'
 import { BookingsPage } from './module/user/pages/BookingsPage'
-import { ShopPage } from './module/user/pages/ShopPage'
+import { ReferEarnPage } from './module/user/pages/ReferEarnPage'
+import { ReferEarnDetailsPage } from './module/user/pages/ReferEarnDetailsPage'
 import { ShopDetailsPage } from './module/user/pages/ShopDetailsPage'
 import { OrderSummaryPage } from './module/user/pages/OrderSummaryPage'
 import { ProfilePage } from './module/user/pages/ProfilePage'
@@ -26,7 +27,8 @@ function App() {
             <Route path="/at-salon" element={<AtSalonPage />} />
             <Route path="/at-home" element={<AtHomePage />} />
             <Route path="/bookings" element={<BookingsPage />} />
-            <Route path="/shop" element={<ShopPage />} />
+            <Route path="/refer-earn" element={<ReferEarnPage />} />
+            <Route path="/refer-earn-details" element={<ReferEarnDetailsPage />} />
             <Route path="/shops/:salonId" element={<ShopDetailsPage />} />
             <Route path="/order-summary" element={<OrderSummaryPage />} />
             <Route path="/profile" element={<ProfilePage />} />

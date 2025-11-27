@@ -24,8 +24,8 @@ export function Header() {
       }`}
     >
       <div className="w-full">
-        <div className="mx-auto max-w-screen-xl px-4 sm:px-5 md:px-6 py-2.5 sm:py-3">
-          <div className="flex items-center justify-between gap-2 sm:gap-3 md:gap-4 min-w-0">
+        <div className="w-full px-4 sm:px-5 md:px-6 py-2.5 sm:py-3">
+          <div className="flex items-center gap-2 sm:gap-3 md:gap-4 min-w-0 w-full">
             {/* Left - Profile & Location */}
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               <button
@@ -54,16 +54,7 @@ export function Header() {
             </div>
 
             {/* Right - Actions */}
-            <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3 shrink-0">
-              {/* Refer CTA (hide on very small screens) */}
-              <Button
-                variant="outline"
-                size="sm"
-                className="hidden sm:inline-flex bg-transparent hover:bg-yellow-400/10 text-yellow-400 font-semibold rounded-sm"
-              >
-                REFER & EARN
-              </Button>
-
+            <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3 shrink-0 ml-auto">
               {/* Cart */}
               <Button
                 variant="ghost"
@@ -93,14 +84,15 @@ export function Header() {
               </Button>
 
               {/* Points */}
-              <div
-                className="h-9 w-9 sm:h-10 sm:w-10 rounded-full border-2 border-yellow-400 flex items-center justify-center bg-transparent"
+              <button
+                onClick={() => navigate('/refer-earn-details')}
+                className="h-9 w-9 sm:h-10 sm:w-10 rounded-full border-2 border-yellow-400 flex items-center justify-center bg-transparent hover:bg-yellow-400/10 cursor-pointer transition-colors"
                 aria-label={`Points: ${points}`}
               >
                 <span className="text-[10px] sm:text-[11px] font-bold text-yellow-400 leading-none">
                   {points > 999 ? `${(points / 1000).toFixed(points >= 995 ? 0 : 1)}k` : points}
                 </span>
-              </div>
+              </button>
             </div>
           </div>
         </div>
