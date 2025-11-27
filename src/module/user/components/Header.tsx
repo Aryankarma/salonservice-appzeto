@@ -14,7 +14,7 @@ export function Header() {
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 10)
-    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("scroll", onScroll, { passive: true })git 
     return () => window.removeEventListener("scroll", onScroll)
   }, [])
 
@@ -31,7 +31,7 @@ export function Header() {
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <img 
                   src={logo} 
-                  alt="Logo" 
+                  alt="Logo"     
                   className="w-8 h-8 md:w-14 md:h-14 object-contain"
                 />
 
